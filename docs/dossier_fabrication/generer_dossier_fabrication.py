@@ -46,6 +46,7 @@ SORTIE = ICI / "Dossier_fabrication_AssistDomo_SEGUIER.pdf"
 AUTEUR = "Maximilien SEGUIER"
 ENSEIGNANT = "M. GIBERT"
 DATE = "Janvier 2027"
+INDICE = "01 (00 : version du 28/11/2026)"
 PIED = "Dossier de fabrication – Assistant domotique Yuki – M. SEGUIER"
 
 # --------------------------------------------------------------------------- styles ----
@@ -90,12 +91,19 @@ code, .mono { font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; }
 .couv .t3 { font-size: 12pt; color: #333; margin-top: 16px; }
 .couv .bas { font-size: 12pt; border-top: 2px solid #1f3864; padding-top: 10px; text-align: left; }
 .couv img.visuel { max-width: 120mm; margin: 0 auto; }
+.couv .resume { text-align: justify; font-size: 10pt; border: 1px solid #8ea0bf; background: #f4f6fb;
+                padding: 6px 10px; line-height: 1.2; }
+.couv .resume p { margin: 0 0 4px 0; }
+.couv .resume .lbl { color: #1f3864; font-weight: bold; }
+.couv .bas table { font-size: 10.5pt; margin: 0; }
+.couv .bas td { border: none; padding: 1px 4px 1px 0; }
 /* sommaire */
 .sommaire { width: 100%; border: none; font-size: 11.5pt; }
 .sommaire td { border: none; padding: 4px 2px; }
 .sommaire td.p { text-align: right; width: 30px; }
 .sommaire tr.n1 td { font-weight: bold; padding-top: 9px; }
 .sommaire tr.n2 td.t { padding-left: 22px; }
+.sommaire tr.n2 td { padding-top: 2px; padding-bottom: 2px; }
 .sommaire td.t span { background: #fff; padding-right: 4px; }
 .sommaire td.t { background-image: radial-gradient(circle, #888 0.6px, transparent 0.8px);
                  background-size: 5px 3px; background-repeat: repeat-x; background-position: 0 80%; background-clip: content-box; background-origin: content-box; }
@@ -250,18 +258,32 @@ def couverture():
 <div class="couv">
   <div class="logos">{bandeau}</div>
   <div>
-    <div class="dep">SAÉ 3.ESE.01-02 Concevoir – Vérifier</div>
-    <div class="t1" style="margin-top:22mm">Dossier de fabrication</div>
+    <div class="dep">SAÉ 3.ESE.01-02 Concevoir – Vérifier · Projet AssistDomo</div>
+    <div class="t1" style="margin-top:10mm">Dossier de fabrication</div>
     <div class="t2">Carte de l'assistant domotique « Yuki » à ESP32-C6</div>
     <div class="t3">Comment fabriquer la carte mSeguier et vérifier, par un protocole de test reproductible,<br>
       qu'elle est conforme avant sa mise en service ?</div>
   </div>
-  <img class="visuel" src="{data_uri(FIG / "rendu_dessus.png")}">
-  <div class="bas">
-    <b>Auteur :</b> {AUTEUR}<br>
-    <b>Enseignant encadrant :</b> {ENSEIGNANT}<br>
-    <b>Date de remise :</b> {DATE} (année universitaire 2026-2027)
+  <div class="resume">
+    <p><span class="lbl">Objectifs du document :</span> fournir les éléments de fabrication de la carte mSeguier
+    (schéma structurel, nomenclature, routage, fichiers Gerber) ; définir la procédure et le protocole de test de la
+    carte ; tracer chaque contrôle ou réparation sur une fiche d'intervention.</p>
+    <p><span class="lbl">Résumé opérationnel :</span> carte double face de 170 × 90 mm, 12 composants et 5 points
+    de test ; ERC et DRC sans erreur ; composants hors relais et écran : 23,39 € HT par carte, circuit imprimé :
+    11,40 $ HT les 5 (JLCPCB). Protocole en 5 tests à limites chiffrées (hors tension, alimentations, fonctions,
+    remise en service) et guide de diagnostic. Points d'attention : relais Finder et transistor BS270 difficiles
+    à approvisionner, absence de résistance de rappel sur la grille de Q1.</p>
+    <p><span class="lbl">Executive summary:</span> manufacturing data for the 170 × 90 mm two-layer mSeguier
+    board (schematic, bill of materials, layout, Gerber files) and a five-step board test protocol with numeric
+    pass limits, a troubleshooting guide and an intervention sheet.</p>
+    <p><span class="lbl">Mots-clés :</span> ESP32-C6, circuit imprimé, KiCad, procédure de test, maintenance ·
+    <span class="lbl">Keywords:</span> ESP32-C6, printed circuit board, KiCad, test procedure, maintenance</p>
   </div>
+  <div class="bas"><table>
+    <tr><td><b>Auteur :</b> {AUTEUR}</td><td><b>Structure :</b> IUT de Toulon, département GEII</td></tr>
+    <tr><td><b>Enseignant encadrant :</b> {ENSEIGNANT}</td><td><b>Destinataires :</b> {ENSEIGNANT} ; opérateur de fabrication et de test</td></tr>
+    <tr><td><b>Date :</b> {DATE} (année universitaire 2026-2027)</td><td><b>Indice de révision :</b> {INDICE}</td></tr>
+  </table></div>
 </div>"""
 
 
@@ -269,22 +291,22 @@ SECTIONS = [
     # (niveau, ancre, titre)
     (1, "intro", "Introduction"),
     (1, "s1", "1. Schéma structurel"),
+    (2, "s11", "1.1 Méthodologie"),
+    (2, "s12", "1.2 Résultats"),
     (1, "s2", "2. Nomenclature des composants"),
-    (2, "s21", "2.1 Liste des composants"),
-    (2, "s22", "2.2 Approvisionnement et coût"),
+    (2, "s21", "2.1 Méthodologie"),
+    (2, "s22", "2.2 Résultats : liste des composants"),
+    (2, "s23", "2.3 Résultats : approvisionnement et coût"),
     (1, "s3", "3. Routage de la carte"),
-    (2, "s31", "3.1 Caractéristiques de la carte"),
-    (2, "s32", "3.2 Règles de routage"),
-    (2, "s33", "3.3 Faces dessus et dessous"),
-    (2, "s34", "3.4 Fichiers de fabrication"),
+    (2, "s31", "3.1 Méthodologie"),
+    (2, "s32", "3.2 Résultats"),
     (1, "s4", "4. Procédure et protocole de test de la carte"),
-    (2, "s41", "4.1 Matériel et consignes de sécurité"),
-    (2, "s42", "4.2 Points de mesure"),
-    (2, "s43", "4.3 Contrôles hors tension"),
-    (2, "s44", "4.4 Mise sous tension et programmation"),
-    (2, "s45", "4.5 Tests fonctionnels avec le programme de test"),
-    (2, "s46", "4.6 Diagnostic des défauts courants"),
+    (2, "s41", "4.1 Méthodologie"),
+    (2, "s42", "4.2 Résultats : protocole de test"),
+    (2, "s43", "4.3 Résultats : diagnostic des défauts courants"),
     (1, "s5", "5. Fiche d'intervention"),
+    (2, "s51", "5.1 Méthodologie"),
+    (2, "s52", "5.2 Résultats : fiche d'intervention"),
     (1, "concl", "Conclusion"),
     (1, "biblio", "Bibliographie"),
     (1, "annexes", "Table des annexes"),
@@ -310,24 +332,29 @@ def introduction():
     return f"""
 <div class="saut"></div>
 {h(1, "intro")}
-<p>L'assistant domotique « Yuki » affiche des informations sur l'habitation et permet de la piloter
-depuis Home Assistant. La carte mSeguier, conçue sous KiCad 10, regroupe autour d'une carte ESP32-C6
-DevKit un capteur de lumière BH1750, un capteur de température et de pression BMP280, un capteur de
-gaz MQ, un lecteur de badges RC522, un écran tactile ILI9341 et la commande d'une gâche électrique par
-le relais K1.</p>
-<p>Le dossier de conception a décrit le fonctionnement du système. Le présent dossier rassemble les
-éléments nécessaires à la fabrication de la carte et à son contrôle :</p>
+<p>L'assistant domotique « Yuki » (projet AssistDomo) affiche des informations sur l'habitation et permet de la
+piloter depuis Home Assistant. La carte mSeguier regroupe autour d'une carte ESP32-C6 DevKit un capteur de lumière
+BH1750, un capteur de température et de pression BMP280, un capteur de gaz MQ, un lecteur de badges RC522, un
+écran tactile ILI9341 et la commande d'une gâche électrique par le relais K1.</p>
+<p>Le dossier de conception, remis le 1er novembre 2026, a fixé le schéma fonctionnel et le brochage. Le présent
+dossier en est la suite. Ses objectifs sont :</p>
 <ul>
-<li>le schéma structurel et la nomenclature des composants à approvisionner ;</li>
-<li>le routage de la carte et la liste des fichiers de fabrication transmis au fabricant JLCPCB ;</li>
-<li>la procédure et le protocole de test, destinés à l'opérateur chargé du contrôle et de la maintenance ;</li>
-<li>la fiche d'intervention, à remplir pour chaque carte contrôlée ou dépannée.</li>
+<li>fournir les éléments de fabrication : schéma structurel, nomenclature, routage et fichiers transmis au
+fabricant JLCPCB ;</li>
+<li>définir la procédure et le protocole de test de la carte, destinés à l'opérateur chargé du contrôle et de la
+maintenance ;</li>
+<li>tracer chaque contrôle ou réparation sur une fiche d'intervention.</li>
 </ul>
-<p>Le code du programme de test utilisé par la procédure figure en annexe (annexe 1).</p>
-<div class="info"><b>Erratum du dossier de conception.</b> Deux points du dossier de conception remis en
-novembre 2026 sont corrigés ici : la carte microcontrôleur est l'ESP32-C6 DevKit fournie par l'IUT, et non une
-carte MuseLab nanoESP32-C6 ; la diode de roue libre D1 est une 1N4007, et non une 1N4004. Le schéma structurel
-et la nomenclature du présent dossier font foi.</div>
+<p>Chaque partie correspond à une étape de l'étude et présente d'abord la méthodologie suivie (outils, versions
+des logiciels, fichiers sources, choix effectués), puis les résultats obtenus. Le code du programme de test
+utilisé par la procédure figure en annexe (annexe 1).</p>
+<div class="info"><b>Erratum du dossier de conception.</b> Deux points du dossier de conception sont corrigés
+ici : la carte microcontrôleur est l'ESP32-C6 DevKit fournie par l'IUT, et non une carte MuseLab nanoESP32-C6 ;
+la diode de roue libre D1 est une 1N4007, et non une 1N4004. Le schéma structurel et la nomenclature du présent
+dossier font foi.</div>
+<p style="font-size:9.5pt;text-align:left"><b>Fichiers sources.</b> Tous les fichiers cités sont archivés dans le dépôt GitHub
+<span class="mono">SeguierMaximilien/GouGouGaGAH_DomotiqueESP32</span> ; les chemins indiqués dans ce dossier
+partent de la racine de ce dépôt.</p>
 """
 
 
@@ -335,12 +362,21 @@ def partie_schema():
     return f"""
 <div class="saut"></div>
 {h(1, "s1")}
-<p>Le schéma structurel a été saisi sous KiCad 10 (projet <span class="mono">mSeguier</span>, format A3).
-Il reprend le découpage du schéma fonctionnel du dossier de conception : chaque fonction est entourée
-d'un cadre en trait pointillé (capteurs I2C, bus SPI, commande du relais, capteur de gaz, microcontrôleur,
-points de test, alimentation). Le contrôle des règles électriques (ERC) ne signale aucune erreur.</p>
-<p>Le schéma est reproduit sur la page suivante (cf. Figure 1). Le brochage de la carte ESP32-C6 est
-identique à celui du programme de test (fichier <span class="mono">pinout.h</span>, annexe 1).</p>
+{h(2, "s11")}
+<p>Le schéma structurel a été saisi sous KiCad 10 (format de fichier 20260306), à partir du schéma fonctionnel
+du dossier de conception. Chaque fonction est entourée d'un cadre en trait pointillé (capteurs I2C, bus SPI,
+commande du relais, capteur de gaz, microcontrôleur, points de test, alimentation) : ce découpage permet de
+retrouver une fonction du schéma fonctionnel sur le schéma structurel et facilite le diagnostic. Les symboles
+des modules proviennent d'une bibliothèque créée pour le projet (<span class="mono">mSeguier/lib/GouGouGaGAH.kicad_sym</span>).
+La cohérence électrique est vérifiée par le contrôle des règles électriques (ERC) de KiCad.</p>
+<p style="font-size:9.5pt;text-align:left"><b>Fichier source :</b> <span class="mono">mSeguier/mSeguier.kicad_sch</span> ;
+figure exportée par <span class="mono">kicad-cli sch export svg</span> dans
+<span class="mono">docs/dossier_fabrication/figures/sch/</span>.</p>
+{h(2, "s12")}
+<p>L'ERC ne signale aucune erreur ni aucun avertissement. Le schéma comporte 12 composants à monter, 5 points
+de test et 2 trous de fixation. Le brochage de la carte ESP32-C6 est identique à celui du programme de test
+(fichier <span class="mono">pinout.h</span>, annexe 1). Le schéma est reproduit sur la page suivante
+(cf. Figure 1).</p>
 <div class="saut"></div>
 <div class="pivot"><div class="pivot-in">
 {N.figure(FIG / "sch" / "mSeguier.svg", "Schéma structurel de la carte mSeguier, découpé en fonctions (cadres en pointillés)", "schéma réalisé par nos soins sous KiCad 10", "width:100%")}
@@ -371,8 +407,18 @@ def partie_nomenclature():
     return f"""
 {h(1, "s2")}
 {h(2, "s21")}
+<p>Les repères, les valeurs et les empreintes sont extraits automatiquement du schéma KiCad par le script de
+génération du dossier (<span class="mono">docs/dossier_fabrication/generer_dossier_fabrication.py</span>, Python 3),
+ce qui garantit l'accord entre la nomenclature et le schéma. La désignation, la fonction et les précautions de
+montage sont ajoutées pour l'opérateur.</p>
+<p>Pour l'approvisionnement, les distributeurs de composants (Farnell, Mouser, RS) sont consultés en priorité,
+car ils garantissent la référence exacte et la fiche technique ; les modules pour Arduino, absents de leurs
+catalogues, sont recherchés chez des revendeurs spécialisés (Gotronic, Otronic, Stock87). Les prix unitaires
+hors taxes ont été relevés le 28 novembre 2026. Le prix du circuit imprimé est celui de la cotation en ligne
+de JLCPCB, obtenue en déposant les fichiers de fabrication (cf. 3.2).</p>
+{h(2, "s22")}
 <p>La nomenclature (cf. Tableau 1) liste les composants du schéma, avec leur valeur, leur empreinte et les
-précautions de montage. Les repères, les valeurs et les empreintes sont ceux du projet KiCad. La carte ne
+précautions de montage. La carte ne
 comporte aucun condensateur : les modules (capteurs, écran, lecteur RFID et carte ESP32-C6) intègrent déjà
 leurs condensateurs de découplage.</p>
 <div style="font-size:9pt">
@@ -405,11 +451,9 @@ def partie_appro():
     lignes = [[f"<b>{r}</b>", f, e(ref), prix, cond, src, e(rem)] for r, f, ref, prix, cond, src, rem in APPRO]
     tab = table(["Repère", "Fournisseur", "Référence fournisseur", "Prix unitaire HT", "Qté mini", "Source", "Remarque"], lignes, "appro")
     return f"""
-{h(2, "s22")}
-<p>Le Tableau 2 indique, pour chaque composant, un fournisseur reconnu, sa référence de commande et le prix
-unitaire hors taxes relevé sur son site le 28 novembre 2026. Les distributeurs de composants (Farnell, Mouser)
-sont retenus en priorité ; les modules pour Arduino, absents de leurs catalogues, proviennent de revendeurs
-spécialisés (Gotronic, Otronic). Le prix de la carte nue est celui de la cotation JLCPCB.</p>
+{h(2, "s23")}
+<p>Le Tableau 2 indique, pour chaque composant, le fournisseur retenu, sa référence de commande et le prix
+unitaire hors taxes.</p>
 <div style="font-size:8.5pt">
 {N.tableau(tab, "Approvisionnement des composants : fournisseur, référence et prix unitaire HT relevés le 28/11/2026", "sites des fournisseurs cités [9] à [20]")}
 </div>
@@ -444,34 +488,48 @@ def partie_routage():
     return f"""
 {h(1, "s3")}
 {h(2, "s31")}
+<p>Le routage a été réalisé sous KiCad 10 (éditeur de circuit imprimé, format de fichier 20260206) en respectant
+les contraintes de la consigne de routage [1] :</p>
 <ul>
-<li>Dimensions : 170 × 90 mm (nombres entiers, valeurs maximales autorisées), coins arrondis de rayon 5 mm,
-cotes placées sur la couche Dwgs.User.</li>
+<li>dimensions maximales de 170 × 90 mm, deux couches de cuivre, trous de fixation M3 ;</li>
+<li>largeurs de pistes et isolations fixées par classe d'équipotentielle (cf. Tableau 3) : les contacts du relais
+peuvent commuter une charge reliée au secteur, d'où une isolation de 1 mm ; le +5V alimente l'élément chauffant
+du capteur MQ et la bobine du relais, d'où des pistes de 1,2 mm ;</li>
+<li>pistes horizontales, verticales ou à 45°, sans angle droit ni changement de largeur ; liaisons de masse par
+les plans de masse uniquement.</li>
+</ul>
+{N.tableau(regles, "Classes d'équipotentielles utilisées pour le routage", "d'après les consignes de routage SAE3.ESE.01.02 [1]")}
+<p>Le placement regroupe les modules par fonction : ports USB de la carte ESP32-C6 au bord pour la programmation,
+points de test côte à côte pour l'oscilloscope, relais et bornier au bord opposé pour éloigner la partie
+commutée. La conformité est vérifiée par le contrôle des règles de conception (DRC) de KiCad, avec
+re-remplissage des zones et contrôle de la parité avec le schéma. Les fichiers de fabrication sont générés selon
+la méthode préconisée par le fabricant JLCPCB [2], puis déposés sur son site pour obtenir une cotation.</p>
+<p style="font-size:9.5pt;text-align:left"><b>Fichiers sources :</b> <span class="mono">mSeguier/mSeguier.kicad_pcb</span> ;
+fichiers de fabrication dans <span class="mono">mSeguier/fab/</span> ; capture de la cotation
+<span class="mono">mSeguier/docs/mSeguier_jlcpcb_ok.png</span> ; figures exportées par
+<span class="mono">kicad-cli pcb export svg</span> dans <span class="mono">docs/dossier_fabrication/figures/</span>.</p>
+{h(2, "s32")}
+<h3>Caractéristiques de la carte</h3>
+<ul>
+<li>Dimensions : 170 × 90 mm, coins arrondis de rayon 5 mm, cotes placées sur la couche Dwgs.User.</li>
 <li>Deux couches de cuivre, plan de masse GND sur chaque face (isolation 0,8 mm, connexion en frein thermique).</li>
 <li>Trous de fixation M3 (Ø 3,2 mm) dans deux coins opposés, centres à 5 mm des bords.</li>
 <li>Zone d'exclusion du plan de masse autour des contacts du relais et du bornier J1 (tensions supérieures à 50 V possibles).</li>
 <li>Sérigraphie : « IUT GEII TOULON » sur la face dessus, nom de l'auteur sur la face dessous, noms des
 signaux sur le bornier et sur les points de test.</li>
 </ul>
-<p>Le contrôle des règles de conception (DRC), effectué avec re-remplissage des zones et vérification de la
-parité avec le schéma, ne signale ni erreur, ni avertissement, ni connexion non routée.</p>
-{h(2, "s32")}
-<p>Les largeurs de pistes et les isolations suivent les classes d'équipotentielles imposées par les consignes de
-routage [1] (cf. Tableau 3). Les pistes sont horizontales, verticales ou à 45°, sans angle droit ni changement
-de largeur. Les liaisons de masse passent uniquement par les plans de masse.</p>
-{N.tableau(regles, "Classes d'équipotentielles utilisées pour le routage", "d'après les consignes de routage SAE3.ESE.01.02 [1]")}
-{h(2, "s33")}
+<p>Le DRC ne signale ni erreur, ni avertissement, ni connexion non routée ; le schéma et le circuit imprimé
+sont en parité.</p>
+<h3>Faces dessus et dessous</h3>
 <p>La Figure 3 montre la face dessus : écran et lecteur RFID en haut, carte ESP32-C6 en bas à gauche avec ses
 ports USB au bord de la carte, bloc de points de test sous le capteur de lumière, relais et bornier au bord droit.
 La Figure 4 montre la face dessous, vue par transparence depuis le dessus puis retournée (vue miroir).</p>
 {N.figure(FIG / "pcb_dessus.svg", "Routage de la face dessus (cuivre F.Cu, sérigraphie et contour)", "figure réalisée par nos soins sous KiCad 10", "width:100%")}
 {N.figure(FIG / "pcb_dessous.svg", "Routage de la face dessous (cuivre B.Cu, sérigraphie et contour, vue miroir)", "figure réalisée par nos soins sous KiCad 10", "width:100%")}
 {N.figure(FIG / "rendu_dessus.png", "Rendu 3D de la carte nue, face dessus", "figure réalisée par nos soins sous KiCad 10", "width:80%")}
-{h(2, "s34")}
-<p>Les fichiers de fabrication ont été générés dans le dossier <span class="mono">fab</span> du projet selon la
-méthode préconisée par le fabricant JLCPCB [2] (cf. Tableau 4). Le dossier compressé est déposé sur le site du
-fabricant pour obtenir un devis ; la capture d'écran de la cotation acceptée est placée dans le dossier
-<span class="mono">docs</span> sous le nom <span class="mono">mSeguier_jlcpcb_ok</span>.</p>
+<h3>Fichiers de fabrication</h3>
+<p>Le Tableau 4 liste les fichiers transmis au fabricant. La cotation obtenue (cf. Figure 2) confirme que le
+fabricant reconnaît une carte deux couches de 170 × 90 mm.</p>
 {N.tableau(fichiers, "Fichiers de fabrication transmis au fabricant")}
 """
 
@@ -513,15 +571,25 @@ def partie_procedure():
     return f"""
 <div class="saut"></div>
 {h(1, "s4")}
+{h(2, "s41")}
 <p>La procédure décrit l'ordre des opérations confiées à l'opérateur ; le protocole fixe, pour chaque opération,
 le matériel, le point de mesure et les limites d'acceptation. Les tests sont numérotés comme sur la fiche
 d'intervention (partie 5) : chaque résultat y est reporté avec la date et le nom de l'opérateur. Une carte est
 déclarée conforme lorsque tous les tests sont « OK » ou dans les limites. Au premier test non conforme, la
-procédure s'arrête et le défaut est recherché à l'aide du tableau de diagnostic (cf. 4.6).</p>
+procédure s'arrête et le défaut est recherché à l'aide du tableau de diagnostic (cf. 4.3).</p>
 <p>Les tests 1 et 2 se font hors tension, les tests 3 et 4 sous tension avec le programme de test ; le test 5
 remet en service le programme final de l'assistant. Pour une maintenance, seuls les tests concernant la fonction
 défaillante sont refaits, puis les tests 3 et 5.</p>
-{h(2, "s41")}
+<p>L'ordre des tests va du moins risqué au plus risqué : les contrôles hors tension détectent un court-circuit ou
+un composant mal orienté avant qu'il n'endommage la carte ESP32-C6 ou un module ; les fonctions ne sont testées
+qu'une fois les alimentations validées. Les limites d'acceptation sont tirées des fiches techniques des composants
+[3] [5] [6] [7] [8] et des tolérances des résistances. Les fonctions sont testées par un programme dédié, distinct
+du programme final, pour isoler un défaut matériel d'un défaut de réseau (WiFi, MQTT, Home Assistant).</p>
+<p style="font-size:9.5pt;text-align:left"><b>Logiciels et fichiers sources :</b> programme de test dans
+<span class="mono">GouGouGaGAH_DomotiqueESP32/</span> (VS Code, extension PlatformIO, plateforme pioarduino
+espressif32 « stable », framework Arduino ; bibliothèques listées dans <span class="mono">platformio.ini</span>,
+annexe 1) ; programme final dans <span class="mono">GouGouGaGAH_Application/</span>.</p>
+<h3>Matériel et consignes de sécurité</h3>
 <ul>
 <li>Multimètre numérique (tension continue, résistance, continuité, test de diode).</li>
 <li>Oscilloscope 2 voies, sondes ×10.</li>
@@ -538,12 +606,12 @@ par le +3V3 de la carte.</div>
 <div class="info"><b>Remarque.</b> Le capteur MQ demande un préchauffage d'au moins 3 minutes avant une mesure
 stable (24 h pour un capteur neuf, selon le fabricant). Le test 4.5 est donc réalisé en dernier parmi les
 mesures du capteur de gaz.</div>
-{h(2, "s42")}
+<h3>Points de mesure</h3>
 <p>Les points de test TP1 à TP5 sont regroupés sous le capteur de lumière U2 (cf. Tableau 5). Les alimentations
 et la masse n'ont pas de point de test : leurs valeurs sont constantes et se mesurent directement sur les broches
 des modules. La pince de masse de l'oscilloscope se raccorde sur une broche GND d'un module.</p>
 {N.tableau(pm, "Points de mesure utilisés par la procédure de test")}
-{h(2, "s43")}
+{h(2, "s42")}
 <h3>Test 1 : aspect visuel</h3>
 <ul>
 <li>Carte nue : absence de rayure ou de coupure de piste, sérigraphie lisible, perçages conformes.</li>
@@ -565,7 +633,6 @@ Mesures faites capteur MQ en place, l'impédance de sa sortie AO pouvant réduir
 (absence de court-circuit).</li>
 <li><b>2.5 Contacts au repos</b> : continuité COM (J1-2) – NC (J1-3) inférieure à 1 Ω ; COM – NO (J1-1) : « OL ».</li>
 </ul>
-{h(2, "s44")}
 <h3>Test 3 : alimentations</h3>
 <p>Brancher le câble USB-C sur le port « UART » de la carte ESP32-C6 à travers le testeur USB.</p>
 <ul>
@@ -580,7 +647,7 @@ Mesures faites capteur MQ en place, l'impédance de sa sortie AO pouvant réduir
 <li>Ouvrir le moniteur série à 115 200 bauds et appuyer sur RESET.</li>
 <li><b>3.4</b> Le message « === Diagnostic GouGouGaGAH === » s'affiche, suivi d'un compte rendu par module.</li>
 </ol>
-{h(2, "s45")}
+<h3>Programme de test</h3>
 <p>Le programme de test affiche un menu tactile avec un bouton par fonction : Lumière, Temp, Gaz, Badge, Tactile,
 Tout et Relais. La barre de titre de chaque écran ramène au menu. Le moniteur série affiche en parallèle, toutes
 les 2 s, les valeurs de lumière, de température, de pression et de gaz.</p>
@@ -622,7 +689,7 @@ avoir renseigné le fichier <span class="mono">secrets.h</span> (réseau WiFi) e
 <li><b>5.3</b> Les capteurs remontent dans Home Assistant (appareil « GouGouGaGAH ») et le relais s'y commande.</li>
 <li><b>5.4</b> Un badge autorisé déclenche le relais pendant 3 s.</li>
 </ul>
-{h(2, "s46")}
+{h(2, "s43")}
 <p>Le Tableau 6 regroupe les défauts les plus probables, leur cause et la vérification à réaliser. Il sert de guide
 de maintenance : après réparation, les tests de la fonction concernée puis les tests 3 et 5 sont refaits et
 consignés sur la fiche d'intervention.</p>
@@ -706,9 +773,13 @@ def partie_fiche():
     return f"""
 <div class="saut"></div>
 {h(1, "s5")}
-<p>La fiche d'intervention reprend la numérotation des tests de la partie 4. Une fiche est remplie par carte et par
-intervention ; elle est conservée avec la carte. La colonne « Valeur » reçoit la mesure ou la mention OK / NOK.
-Le tableau de mise à jour trace les évolutions de la fiche, sur le modèle de l'exemple fourni [4].</p>
+{h(2, "s51")}
+<p>La fiche est construite sur le modèle de l'exemple fourni [4]. Elle reprend la numérotation et les limites
+d'acceptation des tests de la partie 4, pour que l'opérateur reporte chaque mesure en face de sa limite sans
+calcul. Une fiche est remplie par carte et par intervention, puis conservée avec la carte : elle constitue
+l'historique de la carte. Le tableau de mise à jour trace les évolutions de la fiche elle-même.</p>
+{h(2, "s52")}
+<p>La colonne « Valeur » reçoit la mesure ou la mention OK / NOK.</p>
 {entete}
 <div style="height:6px"></div>
 {fiche}
@@ -792,7 +863,7 @@ def annexes():
 {h(2, "a1")}
 <p>Le programme de test est un projet PlatformIO (framework Arduino) distinct du programme final. Il initialise
 chaque module, affiche son état sur le moniteur série et propose un menu tactile pour tester chaque fonction de la
-carte (cf. 4.5). Le brochage est défini dans <span class="mono">pinout.h</span>, conforme au schéma structurel.</p>
+carte (cf. 4.2, test 4). Le brochage est défini dans <span class="mono">pinout.h</span>, conforme au schéma structurel.</p>
 {code}
 """
 
