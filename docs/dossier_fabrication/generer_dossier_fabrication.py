@@ -253,8 +253,8 @@ def couverture():
     <div class="dep">SAÉ 3.ESE.01-02 Concevoir – Vérifier</div>
     <div class="t1" style="margin-top:22mm">Dossier de fabrication</div>
     <div class="t2">Carte de l'assistant domotique « Yuki » à ESP32-C6</div>
-    <div class="t3">Fabrication, contrôle et maintenance de la carte mSeguier :<br>
-      schéma structurel, nomenclature, routage, procédure et protocole de test, fiche d'intervention</div>
+    <div class="t3">Comment fabriquer la carte mSeguier et vérifier, par un protocole de test reproductible,<br>
+      qu'elle est conforme avant sa mise en service ?</div>
   </div>
   <img class="visuel" src="{data_uri(FIG / "rendu_dessus.png")}">
   <div class="bas">
@@ -741,17 +741,17 @@ le bus SPI, aujourd'hui accessible uniquement sur les broches de l'écran et du 
 <li>[1] GIBERT. <i>SAE3.ESE.01.02 Concevoir-Vérifier, Assistant domotique : consignes de routage</i>.
 IUT de Toulon, département GEII, 2026. Document interne (Moodle).</li>
 <li>[2] JLCPCB. <i>How to generate Gerber and drill files in KiCad 9</i> [en ligne].
-Disponible sur : https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9</li>
+Consulté le 27/11/2026. Disponible sur : https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-9</li>
 <li>[3] FINDER. <i>Série 30, relais miniature pour circuit imprimé 2 A</i> [en ligne]. Fiche technique.
-Disponible sur : https://www.farnell.com/datasheets/2626620.pdf</li>
+Consulté le 27/11/2026. Disponible sur : https://www.farnell.com/datasheets/2626620.pdf</li>
 <li>[4] IUT de Toulon, département GEII. <i>Exemple de fiche d'intervention</i>. Document interne (Moodle), 2026.</li>
 <li>[5] ONSEMI. <i>BS270, N-Channel Enhancement Mode Field Effect Transistor</i> [en ligne]. Fiche technique.
-Disponible sur : https://www.onsemi.com/download/data-sheet/pdf/bs270-d.pdf</li>
+Consulté le 27/11/2026. Disponible sur : https://www.onsemi.com/download/data-sheet/pdf/bs270-d.pdf</li>
 <li>[6] BOSCH SENSORTEC. <i>BMP280 Digital Pressure Sensor, datasheet BST-BMP280-DS001</i> [en ligne].
-Disponible sur : https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf</li>
+Consulté le 27/11/2026. Disponible sur : https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf</li>
 <li>[7] ESPRESSIF SYSTEMS. <i>ESP32-C6, Get Started (ESP-IDF v5.5.1)</i> [en ligne].
-Disponible sur : https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c6/get-started/index.html</li>
-<li>[8] HANDSONTEC. <i>RC522 RFID Development Kit</i> [en ligne]. Disponible sur : https://www.handsontec.com/dataspecs/RC522.pdf</li>
+Consulté le 27/11/2026. Disponible sur : https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32c6/get-started/index.html</li>
+<li>[8] HANDSONTEC. <i>RC522 RFID Development Kit</i> [en ligne]. Consulté le 27/11/2026. Disponible sur : https://www.handsontec.com/dataspecs/RC522.pdf</li>
 <li>[9] MOUSER ELECTRONICS. <i>ESP32-C6-DevKitC-1-N8</i> [en ligne]. Consulté le 28/11/2026. Disponible sur : https://eu.mouser.com/ (référence 356-ESP32C6DKC1N8)</li>
 <li>[10] STOCK87. <i>Module GY-302 capteur de luminosité digital BH1750</i> [en ligne]. Consulté le 28/11/2026. Disponible sur : https://www.stock87.fr/module-gy302-capteur-de-luminosite-digital-bh1750-xml-243_363-920.html</li>
 <li>[11] OTRONIC. <i>Module de capteur de pression barométrique numérique BMP280</i> [en ligne]. Consulté le 28/11/2026. Disponible sur : https://www.otronic.fr/fr/module-de-capteur-de-pression-barometrique-numerique-bmp280</li>
