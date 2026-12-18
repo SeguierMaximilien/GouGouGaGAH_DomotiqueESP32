@@ -250,7 +250,9 @@ DETAILS = {
 def couverture():
     logos = sorted(LOGOS.glob("*.png")) + sorted(LOGOS.glob("*.jpg")) if LOGOS.exists() else []
     if logos:
-        bandeau = "".join(f'<img src="{data_uri(p)}">' for p in logos)
+        # logos fournis à gauche ; texte de l'IUT et du département à droite tant que leurs logos manquent
+        bandeau = ('<div>' + "".join(f'<img src="{data_uri(p)}" style="margin-right:8mm">' for p in logos) + '</div>'
+                   '<div class="dep" style="text-align:right">IUT de Toulon<br>Département GEII – BUT GEII 2e année</div>')
     else:
         bandeau = ('<div class="dep" style="text-align:left">Université de Toulon<br>IUT de Toulon</div>'
                    '<div class="dep" style="text-align:right">Département GEII<br>BUT GEII 2e année</div>')
